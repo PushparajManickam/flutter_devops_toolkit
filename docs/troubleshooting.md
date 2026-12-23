@@ -22,6 +22,9 @@ value in a JSON file, list it in `build.environments` and use `--env`.
 In the Visual Studio Installer, add "Desktop development with C++" with a Windows
 SDK.
 
+**The Windows build fails in `INSTALL.vcxproj`.** A build that failed before the
+Visual Studio parts were installed leaves wrong CMake settings. Run `flutter clean`.
+
 **`dart test` cannot find a file in a deep folder.** Dart's test runner has problems
 with paths near 260 characters. Move the project to a shorter path.
 

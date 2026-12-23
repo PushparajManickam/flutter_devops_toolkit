@@ -274,6 +274,9 @@ class BuildService {
       'No CMAKE_CXX_COMPILER could be found':
           'The C++ compiler or the Windows SDK is missing. Run "flutter '
           'doctor" and add it in the Visual Studio Installer.',
+      'INSTALL.vcxproj':
+          'An earlier failed build may have left wrong CMake settings. Run '
+          '"flutter clean" and build again.',
       'Building with plugins requires symlink support':
           'Enable Developer Mode in the Windows settings.',
       'CocoaPods not installed':
