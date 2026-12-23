@@ -1,0 +1,66 @@
+# Drafts a GitHub release for a version tag. Executables stay workflow
+# artifacts; nothing is signed, attached or published automatically.
+name: Release
+
+on:
+  push:
+    tags: ['v[0-9]*']
+
+permissions:
+  contents: read
+
+jobs:
+  ci:
+    uses: ./.github/workflows/ci.yml
+
+  executables:
+    name: Compile on ${{ matrix.os }}
+    needs: ci
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: dart-lang/setup-dart@cee4e449d4fea02e63936d7de06aebedcd436e91 # v1.9.0
+      - run: dart pub get
+      - run: mkdir build
+      - run: dart compile exe bin/flutter_toolkit.dart -o build/flutter-toolkit.exe
+        if: runner.os == 'Windows'
+      - run: dart compile exe bin/flutter_toolkit.dart -o build/flutter-toolkit
+        if: runner.os != 'Windows'
+      - uses: actions/upload-artifact@v7
+        with:
+          name: flutter-toolkit-${{ matrix.os }}
+          path: build/
+          if-no-files-found: error
+
+  draft:
+    name: Draft release
+    needs: executables
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TAG: ${{ github.ref_name }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: dart-lang/setup-dart@cee4e449d4fea02e63936d7de06aebedcd436e91 # v1.9.0
+      - run: dart pub get
+      - name: Check that the tag matches pubspec.yaml
+        run: |
+          version=$(dart run bin/flutter_toolkit.dart --version | cut -d' ' -f2)
+          if [ "v$version" != "$TAG" ]; then
+            echo "::error::Tag $TAG does not match version $version"
+            exit 1
+          fi
+      - run: |
+          dart run bin/flutter_toolkit.dart --quiet release notes > notes.md
+          gh release create "$TAG" --draft --verify-tag --notes-file notes.md

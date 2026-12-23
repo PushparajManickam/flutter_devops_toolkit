@@ -1,0 +1,151 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_call:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  workflows:
+    name: Lint workflows and scripts
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: docker://rhysd/actionlint:1.7.12
+      - run: shellcheck scripts/unix/install.sh
+
+  commits:
+    name: Commit messages
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      BRANCH: ${{ github.head_ref }}
+      RANGE: ${{ github.event.pull_request.base.sha }}..${{ github.event.pull_request.head.sha }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: dart-lang/setup-dart@cee4e449d4fea02e63936d7de06aebedcd436e91 # v1.9.0
+      - run: dart pub get
+      - run: dart run bin/flutter_toolkit.dart git validate --branch "$BRANCH" --range "$RANGE"
+
+  package:
+    name: Test on ${{ matrix.os }}, Dart ${{ matrix.sdk }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        sdk: [stable]
+        include:
+          - os: ubuntu-latest
+            sdk: '3.9.0'
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: dart-lang/setup-dart@cee4e449d4fea02e63936d7de06aebedcd436e91 # v1.9.0
+        with:
+          sdk: ${{ matrix.sdk }}
+      - run: dart pub get
+      # Formatting and lints can differ between SDKs, so only stable decides.
+      - run: dart run bin/flutter_toolkit.dart quality
+        if: matrix.sdk == 'stable'
+      - run: dart run bin/flutter_toolkit.dart test --coverage
+        if: matrix.sdk == 'stable'
+      - run: dart test
+        if: matrix.sdk != 'stable'
+      - run: cat .toolkit/reports/*.md >> "$GITHUB_STEP_SUMMARY"
+        if: always() && matrix.sdk == 'stable'
+      - uses: actions/upload-artifact@v7
+        if: always() && matrix.sdk == 'stable'
+        with:
+          name: reports-${{ matrix.os }}
+          path: |
+            .toolkit/reports
+            coverage/lcov.info
+          include-hidden-files: true
+          retention-days: 14
+
+  end-to-end:
+    name: Flutter project on ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: subosito/flutter-action@65e5822761c45b7f5db6a348c78e39e77e3ff2dc # v2.24.0
+        with:
+          channel: stable
+          cache: true
+      - name: Install the toolkit as a user would
+        run: |
+          dart pub global activate --source path .
+          if [ "$RUNNER_OS" = Windows ]; then
+            echo "$LOCALAPPDATA\\Pub\\Cache\\bin" >> "$GITHUB_PATH"
+          else
+            echo "$HOME/.pub-cache/bin" >> "$GITHUB_PATH"
+          fi
+          git config --global user.name CI
+          git config --global user.email ci@example.com
+      - name: Create an app, package and plugin
+        working-directory: ${{ runner.temp }}
+        # On Windows the command is a .bat file, which bash finds by full name.
+        run: |
+          toolkit=flutter-toolkit
+          if [ "$RUNNER_OS" = Windows ]; then toolkit=flutter-toolkit.bat; fi
+          echo "TOOLKIT=$toolkit" >> "$GITHUB_ENV"
+          "$toolkit" doctor
+          "$toolkit" create app demo_app --platforms web,android
+          "$toolkit" create package demo_package
+          "$toolkit" create plugin demo_plugin --platforms android,ios
+      - name: Check quality and tests
+        working-directory: ${{ runner.temp }}
+        run: |
+          for project in demo_app demo_package demo_plugin; do
+            "$TOOLKIT" --project-dir "$project" quality
+            "$TOOLKIT" --project-dir "$project" test --coverage
+          done
+      - name: Commit through the hooks, then tag a release
+        working-directory: ${{ runner.temp }}/demo_app
+        run: |
+          "$TOOLKIT" hooks install
+          git add -A
+          if git commit -m "not conventional"; then
+            echo "::error::The hook accepted an invalid message"
+            exit 1
+          fi
+          git commit -m "feat: first version"
+          "$TOOLKIT" release prepare
+          git add -A
+          git commit -m "chore(release): 1.0.0"
+          "$TOOLKIT" release tag
+          git rev-parse --verify v1.0.0
+      - name: Build for the web
+        working-directory: ${{ runner.temp }}/demo_app
+        run: |
+          "$TOOLKIT" build web
+          test -f "dist/1.0.0+1/web-release/index.html"
