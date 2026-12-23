@@ -20,12 +20,22 @@ void main() {
   test('packageImports reads imports, exports and conditional imports', () {
     expect(
       packageImports('''
+#!/usr/bin/env dart
+// Copyright; import 'package:x/x.dart';
+/* import 'package:x/x.dart'; */
+@TestOn('vm')
+library;
+
 import 'package:a/a.dart';
-export "package:b/b.dart";
+export "package:b/b.dart" show B;
 import 'stub.dart'
     if (dart.library.io) 'package:c/c.dart';
-// import 'package:d/d.dart';
+// import 'package:x/x.dart';
 import 'dart:io';
+
+const template = """
+import 'package:x/x.dart';
+""";
 '''),
       {'a', 'b', 'c'},
     );

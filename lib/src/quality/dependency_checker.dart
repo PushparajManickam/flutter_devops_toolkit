@@ -57,9 +57,8 @@ Check checkDependencies(Toolkit toolkit) {
         '$name accepts any version; use a constraint such as ^1.0.0',
       );
     }
-    if (value case {
-      'git': final Object git,
-    } when git is! Map || git['ref'] == null) {
+    if (value case {'git': final Object git}
+        when git is! Map || git['ref'] == null) {
       warnings.add('$name follows a Git branch; add "ref" to pin it');
     }
     final fromSdk = value is Map && value.containsKey('sdk');
@@ -105,14 +104,25 @@ Check checkDependencies(Toolkit toolkit) {
   );
 }
 
-/// Names of the packages that [source] imports or exports.
-Set<String> packageImports(String source) => {
-  for (final match in RegExp(
-    r'''(?:^\s*(?:import|export)\s+|\bif\s*\([^)]*\)\s*)['"]package:(\w+)/''',
-    multiLine: true,
-  ).allMatches(source))
-    match[1]!,
-};
+final _skipped = RegExp(r'(?:\s|//[^\n]*|/\*.*?\*/|#![^\n]*)+', dotAll: true);
+final _directive = RegExp(
+  r'(?:@[\w.]+(?:\([^)]*\))?\s*)*(?:library|import|export|part)\b[^;]*;',
+);
+final _packageUri = RegExp(r"""['"]package:(\w+)/""");
+
+/// Names of the packages that [source] imports or exports. Reads only the
+/// directives at the top, so imports inside later strings do not count.
+Set<String> packageImports(String source) {
+  final names = <String>{};
+  var position = 0;
+  while (true) {
+    position = _skipped.matchAsPrefix(source, position)?.end ?? position;
+    final directive = _directive.matchAsPrefix(source, position);
+    if (directive == null) return names;
+    names.addAll(_packageUri.allMatches(directive[0]!).map((m) => m[1]!));
+    position = directive.end;
+  }
+}
 
 /// Lists newer versions. Never changes pubspec.yaml or pubspec.lock.
 Future<Check> checkOutdated(Toolkit toolkit) async {
