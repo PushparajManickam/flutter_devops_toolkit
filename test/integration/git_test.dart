@@ -69,7 +69,7 @@ void main() {
       expect(dirty.code, 1);
       expect(dirty.err, contains('uncommitted'));
 
-      must(git(root, ['add', '-A']));
+      must(git(root, ['add', 'pubspec.yaml', 'CHANGELOG.md']));
       must(git(root, ['commit', '-q', '-m', 'chore(release): 1.0.0']));
       final dryRun = await run(root, ['release', 'tag', '-n']);
       expect(dryRun.code, 0, reason: dryRun.err);

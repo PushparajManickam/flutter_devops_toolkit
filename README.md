@@ -136,7 +136,8 @@ git push                                  # Checks branch name and tests
 
 ```sh
 flutter-toolkit release prepare --bump minor
-git commit -am "chore(release): 1.1.0"
+git add pubspec.yaml CHANGELOG.md
+git commit -m "chore(release): 1.1.0"
 flutter-toolkit build android-aab
 flutter-toolkit release tag
 git push origin v1.1.0

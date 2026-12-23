@@ -200,11 +200,12 @@ class ReleaseService {
     toolkit.logger
       ..heading('Next steps')
       ..info('1. Review pubspec.yaml, ${toolkit.config.changelog} and $notes')
-      ..info('2. git commit -am "chore(release): $name"')
-      ..info('3. flutter-toolkit release tag')
-      ..info('4. git push origin ${_tag(version)}')
+      ..info('2. git add pubspec.yaml ${toolkit.config.changelog}')
+      ..info('3. git commit -m "chore(release): $name"')
+      ..info('4. flutter-toolkit release tag')
+      ..info('5. git push origin ${_tag(version)}')
       ..info(
-        '5. gh release create ${_tag(version)} --draft --notes-file $notes',
+        '6. gh release create ${_tag(version)} --draft --notes-file $notes',
       );
   }
 
