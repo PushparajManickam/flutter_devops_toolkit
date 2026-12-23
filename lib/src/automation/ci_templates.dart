@@ -103,6 +103,7 @@ on:
     branches: [${options.branches.map(_quote).join(', ')}]$paths
   pull_request:${paths.isEmpty ? '' : paths.replaceFirst('\n\n', '\n')}
   workflow_call:
+  workflow_dispatch:
 
 permissions:
   contents: read

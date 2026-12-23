@@ -11,7 +11,8 @@ The files belong to you: they use plain Flutter commands and do not need the
 toolkit. For a project in a subfolder, they are written to the repository root and
 only run when that folder changes.
 
-**`flutter-ci.yml`** runs on pushes and pull requests:
+**`flutter-ci.yml`** runs on pushes and pull requests, or by hand from the Actions
+tab:
 
 1. Format and analyze.
 2. Unit and widget tests, with the minimum from `coverage.minimum`.

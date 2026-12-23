@@ -12,6 +12,7 @@ on:
       - 'examples/sample_app/**'
       - '.github/workflows/flutter-ci.yml'
   workflow_call:
+  workflow_dispatch:
 
 permissions:
   contents: read
