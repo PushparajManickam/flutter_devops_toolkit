@@ -242,7 +242,7 @@ class _Section {
     try {
       return Version.parse(value.toString()).toString();
     } on FormatException {
-      _error(key, 'must be a full version such as 3.35.3, got "$value"');
+      _error(key, 'must be a full version such as 3.50.4, got "$value"');
       return null;
     }
   }

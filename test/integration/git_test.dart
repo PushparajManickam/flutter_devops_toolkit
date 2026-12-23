@@ -49,7 +49,8 @@ void main() {
       cli(arguments, root: root, processes: SystemProcessRunner());
 
   const files = {
-    'pubspec.yaml': 'name: demo\nversion: 1.0.0\nenvironment:\n  sdk: ^3.9.0\n',
+    'pubspec.yaml':
+        'name: demo\nversion: 1.0.0\nenvironment:\n  sdk: ^3.14.0\n',
     'lib/a.dart': 'int a = 1;\n',
     'flutter_toolkit.yaml': 'hooks: {pre_commit: [format], pre_push: [branch]}',
   };

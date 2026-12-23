@@ -4,7 +4,7 @@
 
 1. Install [Git for Windows](https://git-scm.com/download/win). The hooks need
    the shell that comes with it.
-2. Install Flutter 3.35 or newer, either
+2. Install the latest stable Flutter (3.50 or newer), either
    [directly](https://docs.flutter.dev/get-started/install/windows) or with
    [FVM](https://fvm.app): `fvm install stable`, then `fvm global stable`.
    `flutter` and `dart` must work in a new terminal.

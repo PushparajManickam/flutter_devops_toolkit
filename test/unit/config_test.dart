@@ -31,20 +31,20 @@ void main() {
 
   test('reads values', () {
     final config = ToolkitConfig.parse('''
-flutter: {version: 3.35.3, fvm: always}
+flutter: {version: 3.50.4, fvm: always}
 coverage: {minimum: 82.5}
 build:
   targets: [web]
   environments: {dev: env/dev.json}
 ''');
-    expect(config.flutterVersion, '3.35.3');
+    expect(config.flutterVersion, '3.50.4');
     expect(config.coverageMinimum, 82.5);
     expect(config.buildEnvironments, {'dev': 'env/dev.json'});
   });
 
   final invalid = {
     'coverage: {minimum: 120}': 'coverage.minimum must be a number',
-    'flutter: {version: 3.35}': 'must be a full version',
+    'flutter: {version: 3.50}': 'must be a full version',
     'flutter: {fvm: maybe}': 'must be one of auto, always, never',
     'build: {targets: [tizen]}': '"tizen" is not one of',
     'build: {output_dir: ../out}': 'inside the project',

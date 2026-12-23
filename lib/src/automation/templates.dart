@@ -7,7 +7,7 @@ const starterConfig = r'''
 # Reference: https://github.com/PushparajManickam/flutter_devops_toolkit/blob/main/docs/configuration.md
 
 flutter:
-  # version: 3.35.3        # Pin the SDK; "setup" selects it with FVM.
+  # version: 3.50.4        # Pin the SDK; "setup" selects it with FVM.
   fvm: auto                # auto | always | never
 
 quality:

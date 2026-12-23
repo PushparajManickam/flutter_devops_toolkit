@@ -5,7 +5,7 @@ open an issue first so that we can agree on the direction.
 
 ## Set up
 
-You need Git and Dart 3.9 or newer. Flutter is only needed to try the commands
+You need Git and Dart 3.14 or newer. Flutter is only needed to try the commands
 on a Flutter project.
 
 ```sh

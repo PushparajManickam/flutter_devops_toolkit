@@ -47,7 +47,7 @@ void main() {
   });
 
   test('pins the configured Flutter version', () {
-    expect(workflow(version: '3.35.3'), contains("flutter-version: '3.35.3'"));
+    expect(workflow(version: '3.50.4'), contains("flutter-version: '3.50.4'"));
     expect(workflow(), contains('channel: stable'));
   });
 

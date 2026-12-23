@@ -81,7 +81,7 @@ void main() {
     test('reports a different Flutter version', () async {
       final root = project({
         ...app,
-        'flutter_toolkit.yaml': 'flutter: {version: 3.35.3}',
+        'flutter_toolkit.yaml': 'flutter: {version: 3.50.4}',
       });
       final result = await cli(
         ['doctor'],
@@ -136,7 +136,7 @@ void main() {
       final result = await cli(
         [
           'create', 'app', 'my_app', '-d', 'sub/dir', //
-          '--platforms', 'web,android', '--flutter-version', '3.35.3',
+          '--platforms', 'web,android', '--flutter-version', '3.50.4',
         ],
         root: root,
         processes: processes,
@@ -144,19 +144,19 @@ void main() {
       expect(result.code, 0, reason: result.err);
       expect(
         processes.lines.first,
-        startsWith('fvm spawn 3.35.3 create --template=app'),
+        startsWith('fvm spawn 3.50.4 create --template=app'),
       );
       expect(processes.lines.first, contains('--platforms=web,android'));
       expect(processes.lines, contains('git init --initial-branch=main'));
       expect(
         processes.lines,
-        contains('fvm use 3.35.3 --force --skip-pub-get'),
+        contains('fvm use 3.50.4 --force --skip-pub-get'),
       );
       expect(exists(root, 'sub/dir/lib/features/.gitkeep'), isTrue);
       expect(exists(root, 'sub/dir/test/widget/widget_test.dart'), isTrue);
       expect(
         read(root, 'sub/dir/flutter_toolkit.yaml'),
-        contains('\n  version: 3.35.3 '),
+        contains('\n  version: 3.50.4 '),
       );
       final ignore = read(root, 'sub/dir/.gitignore');
       expect(ignore, startsWith('/build/\n'));

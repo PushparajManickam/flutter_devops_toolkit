@@ -26,7 +26,7 @@ void main() {
   test('tests and coverage of a real Dart project', () {
     final root = project({
       'pubspec.yaml':
-          'name: demo\nenvironment:\n  sdk: ^3.9.0\n'
+          'name: demo\nenvironment:\n  sdk: ^3.14.0\n'
           'dev_dependencies:\n  test: any\n',
       'lib/demo.dart': 'int twice(int x) => x * 2;\nint unused() => 1;\n',
       'test/demo_test.dart': '''

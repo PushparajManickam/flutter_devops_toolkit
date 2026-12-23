@@ -9,8 +9,8 @@ output.
 [installation.md](installation.md), then open a new terminal. An editor must be
 restarted too.
 
-**The version constraint fails.** The toolkit needs Dart 3.9 (Flutter 3.35) or
-newer. Your projects can still use an older version through FVM.
+**The version constraint fails.** The toolkit supports current Flutter only: 3.50 (Dart 3.14)
+or newer. Run `flutter upgrade`, or `fvm install stable` and `fvm global stable`.
 
 ## Windows
 

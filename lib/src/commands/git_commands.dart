@@ -48,9 +48,8 @@ class HooksRunCommand extends ToolkitCommand {
     if (!HookService.names.contains(hook)) {
       usageException('Name a hook: ${HookService.names.join(', ')}');
     }
-    final report = await HookService(
-      toolkit,
-    ).run(hook!, argResults!.rest.skip(1).toList());
+    final report = await HookService(toolkit)
+        .run(hook!, argResults!.rest.skip(1).toList());
     return publish(report, 'hook-$hook');
   }
 }

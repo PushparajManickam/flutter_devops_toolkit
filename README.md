@@ -27,7 +27,7 @@ settings, reports and exit codes, on your computer and in CI.
 
 | Tool | Needed for |
 | --- | --- |
-| [Flutter](https://docs.flutter.dev/get-started/install) with Dart 3.9 or newer (Flutter 3.35+) | Everything |
+| [Flutter](https://docs.flutter.dev/get-started/install) 3.50 or newer; the latest stable version is recommended | Everything |
 | [Git](https://git-scm.com) | Installation, hooks and releases |
 | [FVM](https://fvm.app) (optional) | Pinning a Flutter version per project |
 | [GitHub CLI](https://cli.github.com) (optional) | Creating GitHub releases |
@@ -92,7 +92,7 @@ Everything works without configuration. To change a default, run
 
 ```yaml
 flutter:
-  version: 3.35.3
+  version: 3.50.4
 coverage:
   enabled: true
   minimum: 80

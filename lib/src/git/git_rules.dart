@@ -8,9 +8,8 @@ String? commitMessageProblem(String message, ToolkitConfig config) {
       .firstWhere((l) => l.isNotEmpty && !l.startsWith('#'), orElse: () => '');
   if (subject.isEmpty) return 'the commit message is empty';
   // Messages that Git writes itself.
-  if (RegExp(
-    r'^(Merge |Revert "|fixup! |squash! |amend! )',
-  ).hasMatch(subject)) {
+  if (RegExp(r'^(Merge |Revert "|fixup! |squash! |amend! )')
+      .hasMatch(subject)) {
     return null;
   }
   if (config.commitPattern.hasMatch(subject)) return null;

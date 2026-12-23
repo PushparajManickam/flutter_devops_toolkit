@@ -79,9 +79,8 @@ class ProjectCreator {
     if (projectNameProblem(options.name) case final problem?) {
       throw ToolkitException(problem, exitCode: ExitCodes.usage);
     }
-    if (!RegExp(
-      r'^[a-zA-Z]\w*(\.[a-zA-Z]\w*)+$',
-    ).hasMatch(options.organization)) {
+    if (!RegExp(r'^[a-zA-Z]\w*(\.[a-zA-Z]\w*)+$')
+        .hasMatch(options.organization)) {
       throw ToolkitException(
         '"${options.organization}" is not a valid organization. Use reverse '
         'domain notation, for example com.example.',
@@ -94,7 +93,7 @@ class ProjectCreator {
         Version.parse(version);
       } on FormatException {
         throw ToolkitException(
-          '"$version" is not a full Flutter version such as 3.35.3.',
+          '"$version" is not a full Flutter version such as 3.50.4.',
           exitCode: ExitCodes.usage,
         );
       }
@@ -144,7 +143,7 @@ class ProjectCreator {
       version == null
           ? starterConfig
           : starterConfig.replaceFirst(
-              RegExp(r'# version: 3\.35\.3 *#'),
+              RegExp(r'# version: 3\.50\.4 *#'),
               'version: $version        #',
             ),
     );

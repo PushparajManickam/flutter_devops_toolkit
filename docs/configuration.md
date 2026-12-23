@@ -12,7 +12,7 @@ keys and wrong values are errors with exit code 78 and a line number:
 
 | Key | Default | Meaning |
 | --- | --- | --- |
-| `flutter.version` | none | Exact SDK version, such as `3.35.3`. `setup` selects it with FVM, `doctor` checks it, and generated workflows use it |
+| `flutter.version` | none | Exact SDK version, such as `3.50.4`. `setup` selects it with FVM, `doctor` checks it, and generated workflows use it |
 | `flutter.fvm` | `auto` | `auto` uses FVM if it is installed and the project has a `.fvmrc`; or `always`, `never` |
 | `project.type` | detected | `app`, `package`, `plugin` or `dart` |
 | `quality.checks` | all | Any of `structure`, `dependencies`, `format`, `analyze`, `outdated` |
@@ -50,7 +50,7 @@ Lint rules belong in `analysis_options.yaml`, where your editor finds them too.
 
 ```yaml
 flutter:
-  version: 3.35.3
+  version: 3.50.4
   fvm: auto
 
 quality:
