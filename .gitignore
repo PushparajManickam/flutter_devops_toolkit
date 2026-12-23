@@ -1,0 +1,12 @@
+.dart_tool/
+.toolkit/
+.packages
+build/
+coverage/
+dist/
+.idea/
+*.iml
+.vscode/
+.DS_Store
+.env
+/pubspec.lock

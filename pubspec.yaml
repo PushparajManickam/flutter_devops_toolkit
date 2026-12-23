@@ -1,0 +1,28 @@
+name: flutter_devops_toolkit
+description: Command-line automation for Flutter projects - scaffolding, quality checks, tests, builds, releases, Git hooks and GitHub Actions.
+version: 0.1.0
+repository: https://github.com/PushparajManickam/flutter_devops_toolkit
+issue_tracker: https://github.com/PushparajManickam/flutter_devops_toolkit/issues
+topics:
+  - flutter
+  - cli
+  - devops
+  - ci
+# Distributed from GitHub only. Remove this line to publish on pub.dev.
+publish_to: none
+
+environment:
+  sdk: ^3.9.0
+
+dependencies:
+  args: ^2.7.0
+  path: ^1.9.0
+  pub_semver: ^2.2.0
+  yaml: ^3.1.3
+
+dev_dependencies:
+  lints: ^6.0.0
+  test: ^1.26.0
+
+executables:
+  flutter-toolkit: flutter_toolkit
