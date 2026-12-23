@@ -1,0 +1,46 @@
+# Settings for flutter-toolkit. Every key is optional; these are the defaults.
+# Reference: https://github.com/PushparajManickam/flutter_devops_toolkit/blob/main/docs/configuration.md
+
+flutter:
+  # version: 3.35.3        # Pin the SDK; "setup" selects it with FVM.
+  fvm: auto                # auto | always | never
+
+quality:
+  checks: [structure, dependencies, format, analyze, outdated]
+  required_paths: []
+  ignore_dependencies: []  # Packages used without an import.
+
+analysis:                  # Lint rules themselves belong in analysis_options.yaml.
+  analyzer: auto           # auto | flutter | dart | both
+  fatal_infos: true
+  fatal_warnings: true
+
+test:
+  integration: false       # Also run integration_test/ with a plain "test".
+  # device: windows        # Device for integration tests.
+
+coverage:
+  enabled: false           # Measure coverage on every "test".
+  minimum: 80              # Fail below this percentage.
+  exclude: []              # File endings, such as _page.dart
+
+build:
+  targets: []              # Used by "build all", such as [android-apk, web]
+  mode: release            # debug | profile | release
+  flavors: []
+  environments: {}         # Such as { dev: env/dev.json }
+  output_dir: dist
+
+release:
+  tag_prefix: v
+  changelog: CHANGELOG.md
+
+hooks:
+  pre_commit: [format, analyze]    # branch, format, analyze
+  pre_push: [branch, test]         # branch, test
+  commit_message: true
+  staged_only: true
+
+ci:
+  branches: [main]
+  builds: [android-apk, android-aab, ios, web, windows, linux, macos]
