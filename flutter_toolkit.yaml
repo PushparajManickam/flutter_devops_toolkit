@@ -1,0 +1,7 @@
+# The toolkit checks itself with these settings.
+project:
+  type: dart
+
+coverage:
+  enabled: true
+  minimum: 80
